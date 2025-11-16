@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz</h1>
+  <div id="question1" class="question">
+    <p>What does CPU stand for?</p>
+    <input type="radio" id="cpu1" name="cpu" value="Central Power Unit">
+    <label for="cpu1">Central Power Unit</label><br>
+    <input type="radio" id="cpu2" name="cpu" value="Central Processing Unit">
+    <label for="cpu2">Central Processing Unit</label><br>
+    <input type="radio" id="cpu3" name="cpu" value="Computer Processing Unit">
+    <label for="cpu3">Computer Processing Unit</label><br>
+    <input type="radio" id="cpu4" name="cpu" value="Central Performance Unit">
+    <label for="cpu4">Central Performance Unit</label><br>
+    <button onclick="checkAnswer1()">Submit</button>
+    <p id="result1"></p>
+  </div>
+  <div id="question2" class="question">
+    <p>What is the primary function of RAM?</p>
+    <input type="radio" id="ram1" name="ram" value="Storage">
+    <label for="ram1">Storage</label><br>
+    <input type="radio" id="ram2" name="ram" value="Processing">
+    <label for="ram2">Processing</label><br>
+    <input type="radio" id="ram3" name="ram" value="Input/Output">
+    <label for="ram3">Input/Output</label><br>
+    <input type="radio" id="ram4" name="ram" value="Memory">
+    <label for="ram4">Memory</label><br>
+    <button onclick="checkAnswer2()">Submit</button>
+    <p id="result2"></p>
+  </div>
+
+  <script>
+    function checkAnswer1() {
+      const selectedAnswer = document.querySelector('input[name="cpu"]:checked');
+      const resultElement = document.getElementById("result1");
+
+      if (!selectedAnswer) {
+        resultElement.innerHTML = "Please select an answer!";
+        resultElement.className = "incorrect";
+      } else if (selectedAnswer.value === "Central Processing Unit") {
+        resultElement.innerHTML = "Good job! Check point.";
+        resultElement.className = "correct";
+      } else {
+        resultElement.innerHTML = "Try again!";
+        resultElement.className = "incorrect";
+      }
+    }
+
+    function checkAnswer2() {
+      const selectedAnswer = document.querySelector('input[name="ram"]:checked');
+      const resultElement = document.getElementById("result2");
+
+      if (!selectedAnswer) {
+        resultElement.innerHTML = "Please select an answer!";
+        resultElement.className = "incorrect";
+      } else if (selectedAnswer.value === "Memory") {
+        resultElement.innerHTML = "Good job! Check point.";
+        resultElement.className = "correct";
+      } else {
+        resultElement.innerHTML = "Try again!";
+        resultElement.className = "incorrect";
+      }
+    }
+  </script>
+</body>
+</html>
